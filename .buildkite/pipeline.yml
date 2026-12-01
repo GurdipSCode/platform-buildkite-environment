@@ -1,0 +1,6 @@
+steps:
+  - label: ":mag: Validate shared service URLs"
+    key: validate-urls
+    agents:
+      queue: windows-validation
+    command: pwsh -NoProfile -File scripts/Set-Environment.ps1 -ValidateOnly
