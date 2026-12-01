@@ -1,0 +1,7 @@
+{
+  "VAULT_ADDR": "https://vault.example.com",
+  "NETBOX_SERVER_URL": "https://netbox.example.com",
+  "OCTOPUS_URL": "https://octopus.example.com",
+  "ARTIFACTORY_URL": "https://artifactory.example.com",
+  "SONAR_HOST_URL": "https://sonarqube.example.com"
+}
