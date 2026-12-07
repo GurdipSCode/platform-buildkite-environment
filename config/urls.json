@@ -1,7 +1,7 @@
 {
-  "VAULT_ADDR": "https://vault.example.com",
+  "VAULT_ADDR": "http://vaultdev.gssira.com:8200",
   "NETBOX_SERVER_URL": "https://netbox.example.com",
-  "OCTOPUS_URL": "https://octopus.example.com",
+  "OCTOPUS_URL": "https://octopusdeploy.gssira.com",
   "ARTIFACTORY_URL": "https://artifactory.example.com",
-  "SONAR_HOST_URL": "https://sonarqube.example.com"
+  "SONAR_HOST_URL": "http://sonarqube.gssira.com"
 }
