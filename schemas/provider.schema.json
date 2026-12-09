@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Platform Environment Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provider",
+    "environment",
+    "buildkite",
+    "variables"
+  ],
+  "properties": {
+    "provider": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["dev", "prd"]
+    },
+    "buildkite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["organisation", "pipeline"],
+      "properties": {
+        "organisation": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "pipeline": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        }
+      }
+    },
+    "variables": {
+      "type": "object",
+      "required": [
+        "DEPLOY_ENV",
+        "DEPLOY_QUEUE",
+        "QUALITY_QUEUE",
+        "SEMGREP_QUEUE",
+        "VAULT_ADDR",
+        "VAULT_NAMESPACE",
+        "VAULT_BACKEND_PATH",
+        "VAULT_PROVIDER_PATH",
+        "VAULT_APPROLE_SECRET_KEY",
+        "TF_VAR_FILE"
+      ],
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "remove_variables": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      }
+    }
+  }
+}
