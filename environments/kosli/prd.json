@@ -1,0 +1,14 @@
+{
+  "provider": "kosli",
+  "environment": "prd",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/kosli/prd",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "prd",
+    "TF_VAR_FILE": "environments/prd.tfvars",
+    "KOSLI_ORG": "REPLACE"
+  }
+}

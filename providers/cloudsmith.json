@@ -1,0 +1,17 @@
+{
+  "provider": "cloudsmith",
+  "displayName": "Cloudsmith",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-cloudsmith.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_key",
+      "environmentVariable": "TF_VAR_cloudsmith_api_key",
+      "required": true
+    }
+  ],
+  "configuration": []
+}

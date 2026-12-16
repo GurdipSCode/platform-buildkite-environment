@@ -1,0 +1,14 @@
+{
+  "provider": "checkly",
+  "environment": "dev",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/checkly/dev",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "dev",
+    "TF_VAR_FILE": "environments/dev.tfvars",
+    "CHECKLY_ACCOUNT_ID": "REPLACE"
+  }
+}

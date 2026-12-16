@@ -1,0 +1,24 @@
+{
+  "provider": "archestra",
+  "displayName": "Archestra",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-archestra.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_key",
+      "environmentVariable": "TF_VAR_archestra_api_key",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "ARCHESTRA_BASE_URL",
+      "environmentVariable": "TF_VAR_archestra_base_url",
+      "type": "uri",
+      "required": true
+    }
+  ]
+}

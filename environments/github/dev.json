@@ -1,0 +1,14 @@
+{
+  "provider": "github",
+  "environment": "dev",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/github/dev",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "dev",
+    "TF_VAR_FILE": "environments/dev.tfvars",
+    "GITHUB_OWNER": "REPLACE"
+  }
+}

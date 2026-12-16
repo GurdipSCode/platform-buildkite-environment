@@ -1,67 +1,97 @@
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Platform Environment Configuration",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "provider",
-    "environment",
-    "buildkite",
-    "variables"
+    "displayName",
+    "repository",
+    "environments",
+    "credentials",
+    "configuration"
   ],
   "properties": {
     "provider": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9-]*$"
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
     },
-    "environment": {
+    "displayName": {
       "type": "string",
-      "enum": ["dev", "prd"]
+      "minLength": 1
     },
-    "buildkite": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["organisation", "pipeline"],
-      "properties": {
-        "organisation": {
-          "type": "string",
-          "pattern": "^[a-z0-9-]+$"
-        },
-        "pipeline": {
-          "type": "string",
-          "pattern": "^[a-z0-9-]+$"
+    "repository": {
+      "type": "string",
+      "pattern": "^git@github\\.com:GurdipSCode/devops-terraform-services-[a-z0-9-]+\\.git$"
+    },
+    "environments": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "dev",
+          "prd"
+        ]
+      }
+    },
+    "credentials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "environmentVariable",
+          "required"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$"
+          },
+          "environmentVariable": {
+            "type": "string",
+            "pattern": "^[A-Z][a-zA-Z0-9_]*$"
+          },
+          "required": {
+            "type": "boolean"
+          }
         }
       }
     },
-    "variables": {
-      "type": "object",
-      "required": [
-        "DEPLOY_ENV",
-        "DEPLOY_QUEUE",
-        "QUALITY_QUEUE",
-        "SEMGREP_QUEUE",
-        "VAULT_ADDR",
-        "VAULT_NAMESPACE",
-        "VAULT_BACKEND_PATH",
-        "VAULT_PROVIDER_PATH",
-        "VAULT_APPROLE_SECRET_KEY",
-        "TF_VAR_FILE"
-      ],
-      "propertyNames": {
-        "pattern": "^[A-Z][A-Z0-9_]*$"
-      },
-      "additionalProperties": {
-        "type": "string",
-        "minLength": 1
-      }
-    },
-    "remove_variables": {
+    "configuration": {
       "type": "array",
-      "uniqueItems": true,
       "items": {
-        "type": "string",
-        "pattern": "^[A-Z][A-Z0-9_]*$"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "environmentVariable",
+          "required",
+          "type"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$"
+          },
+          "environmentVariable": {
+            "type": "string",
+            "pattern": "^[A-Z][a-zA-Z0-9_]*$"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "type": {
+            "enum": [
+              "string",
+              "uri",
+              "boolean",
+              "integer"
+            ]
+          }
+        }
       }
     }
-  }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
 }

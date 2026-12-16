@@ -1,0 +1,14 @@
+{
+  "provider": "kestra",
+  "environment": "dev",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/kestra/dev",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "dev",
+    "TF_VAR_FILE": "environments/dev.tfvars",
+    "KESTRA_URL": "https://kestra-dev.example.invalid"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "provider": "proxmox",
+  "displayName": "Proxmox",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-proxmox.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_token",
+      "environmentVariable": "PROXMOX_VE_API_TOKEN",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "PROXMOX_VE_ENDPOINT",
+      "environmentVariable": "PROXMOX_VE_ENDPOINT",
+      "type": "uri",
+      "required": true
+    }
+  ]
+}

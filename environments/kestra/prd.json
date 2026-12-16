@@ -1,0 +1,14 @@
+{
+  "provider": "kestra",
+  "environment": "prd",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/kestra/prd",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "prd",
+    "TF_VAR_FILE": "environments/prd.tfvars",
+    "KESTRA_URL": "https://kestra-prd.example.invalid"
+  }
+}

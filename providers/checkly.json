@@ -1,0 +1,24 @@
+{
+  "provider": "checkly",
+  "displayName": "Checkly",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-checkly.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_key",
+      "environmentVariable": "TF_VAR_checkly_api_key",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "CHECKLY_ACCOUNT_ID",
+      "environmentVariable": "TF_VAR_checkly_account_id",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

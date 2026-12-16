@@ -1,0 +1,17 @@
+{
+  "provider": "mondoo",
+  "displayName": "Mondoo",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-mondoo.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "credentials",
+      "environmentVariable": "MONDOO_CONFIG_BASE64",
+      "required": true
+    }
+  ],
+  "configuration": []
+}

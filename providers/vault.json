@@ -1,0 +1,24 @@
+{
+  "provider": "vault",
+  "displayName": "Vault",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-vault.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "token",
+      "environmentVariable": "TF_VAR_vault_token",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "VAULT_PROVIDER_URL",
+      "environmentVariable": "TF_VAR_vault_address",
+      "type": "uri",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "provider": "netlify",
+  "displayName": "Netlify",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-netlify.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_token",
+      "environmentVariable": "NETLIFY_TOKEN",
+      "required": true
+    }
+  ],
+  "configuration": []
+}

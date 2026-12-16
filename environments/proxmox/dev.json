@@ -1,0 +1,14 @@
+{
+  "provider": "proxmox",
+  "environment": "dev",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/proxmox/dev",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "dev",
+    "TF_VAR_FILE": "environments/dev.tfvars",
+    "PROXMOX_VE_ENDPOINT": "https://proxmox-dev.example.invalid"
+  }
+}

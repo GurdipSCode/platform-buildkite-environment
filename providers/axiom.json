@@ -1,0 +1,17 @@
+{
+  "provider": "axiom",
+  "displayName": "Axiom",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-axiom.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_token",
+      "environmentVariable": "TF_VAR_axiom_api_token",
+      "required": true
+    }
+  ],
+  "configuration": []
+}

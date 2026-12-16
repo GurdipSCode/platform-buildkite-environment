@@ -1,0 +1,24 @@
+{
+  "provider": "kosli",
+  "displayName": "Kosli",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-kosli.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_token",
+      "environmentVariable": "TF_VAR_kosli_api_token",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "KOSLI_ORG",
+      "environmentVariable": "TF_VAR_kosli_org",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

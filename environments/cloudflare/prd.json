@@ -1,0 +1,14 @@
+{
+  "provider": "cloudflare",
+  "environment": "prd",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/cloudflare/prd",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "prd",
+    "TF_VAR_FILE": "environments/prd.tfvars",
+    "CLOUDFLARE_ACCOUNT_ID": "REPLACE"
+  }
+}

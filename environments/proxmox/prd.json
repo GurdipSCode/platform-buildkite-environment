@@ -1,0 +1,14 @@
+{
+  "provider": "proxmox",
+  "environment": "prd",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/proxmox/prd",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "prd",
+    "TF_VAR_FILE": "environments/prd.tfvars",
+    "PROXMOX_VE_ENDPOINT": "https://proxmox-prd.example.invalid"
+  }
+}

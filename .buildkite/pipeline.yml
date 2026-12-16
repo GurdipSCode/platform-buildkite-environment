@@ -1,6 +1,69 @@
+
+agents:
+  queue: OpenTofu
+
+env:
+  VAULT_ADDR: "http://vaultdev.gssira.com:8200"
+
 steps:
-  - label: ":mag: Validate shared service URLs"
-    key: validate-urls
-    agents:
-      queue: OpenTofu
-    command: pwsh -NoProfile -File scripts/Set-Environment.ps1 -ValidateOnly
+  - label: ":powershell: Validate syntax"
+    key: syntax
+    command: >
+      pwsh -NoProfile -NonInteractive
+      -File scripts/validate-syntax.ps1
+
+  - label: ":json: Validate configuration"
+    key: validate
+    depends_on: syntax
+    command: >
+      pwsh -NoProfile -NonInteractive
+      -File scripts/validate.ps1
+
+  - label: ":powershell: PSScriptAnalyzer"
+    key: analyzer
+    depends_on: syntax
+    soft_fail:
+      - exit_status: 1
+    command: >
+      pwsh -NoProfile -NonInteractive
+      -File scripts/analyze.ps1
+    artifact_paths:
+      - "reports/psscriptanalyzer/*.json"
+
+  - label: ":test_tube: Pester tests"
+    key: pester
+    depends_on: syntax
+    command: >
+      pwsh -NoProfile -NonInteractive
+      -File scripts/test.ps1
+      -MinimumCoverage 80
+    artifact_paths:
+      - "reports/pester/*.xml"
+
+  - label: ":shield: Trivy"
+    key: trivy
+    command: >
+      trivy fs
+      --scanners secret,misconfig
+      --severity HIGH,CRITICAL
+      --exit-code 1
+      .
+
+  - label: ":shield: Semgrep"
+    key: semgrep
+    command: semgrep scan --config auto --error .
+
+  - label: ":pipeline: Generate configuration sync"
+    key: generate-sync-pipeline
+    if: build.branch == "main" && build.pull_request.id == null
+    depends_on:
+      - syntax
+      - validate
+      - analyzer
+      - pester
+      - trivy
+      - semgrep
+    command: >
+      pwsh -NoProfile -NonInteractive
+      -File scripts/generate-sync-pipeline.ps1
+      -DryRun

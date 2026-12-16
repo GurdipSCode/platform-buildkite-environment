@@ -1,0 +1,14 @@
+{
+  "provider": "teamcity",
+  "environment": "prd",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/teamcity/prd",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "prd",
+    "TF_VAR_FILE": "environments/prd.tfvars",
+    "TEAMCITY_URL": "https://teamcity-prd.example.invalid"
+  }
+}

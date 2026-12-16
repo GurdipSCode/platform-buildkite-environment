@@ -1,0 +1,14 @@
+{
+  "provider": "octopus",
+  "environment": "dev",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/octopus/dev",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "dev",
+    "TF_VAR_FILE": "environments/dev.tfvars",
+    "OCTOPUS_URL": "https://octopus-dev.example.invalid"
+  }
+}

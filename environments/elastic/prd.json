@@ -1,0 +1,14 @@
+{
+  "provider": "elastic",
+  "environment": "prd",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/elastic/prd",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "prd",
+    "TF_VAR_FILE": "environments/prd.tfvars",
+    "ELASTICSEARCH_URL": "https://elastic-prd.example.invalid"
+  }
+}

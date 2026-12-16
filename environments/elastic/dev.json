@@ -1,0 +1,14 @@
+{
+  "provider": "elastic",
+  "environment": "dev",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/elastic/dev",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "dev",
+    "TF_VAR_FILE": "environments/dev.tfvars",
+    "ELASTICSEARCH_URL": "https://elastic-dev.example.invalid"
+  }
+}

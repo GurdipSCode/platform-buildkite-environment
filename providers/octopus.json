@@ -1,0 +1,24 @@
+{
+  "provider": "octopus",
+  "displayName": "Octopus Deploy",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-octopus.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_key",
+      "environmentVariable": "OCTOPUS_APIKEY",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "OCTOPUS_URL",
+      "environmentVariable": "OCTOPUS_URL",
+      "type": "uri",
+      "required": true
+    }
+  ]
+}

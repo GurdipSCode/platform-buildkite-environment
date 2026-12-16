@@ -1,0 +1,24 @@
+{
+  "provider": "kestra",
+  "displayName": "Kestra",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-kestra.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_token",
+      "environmentVariable": "TF_VAR_kestra_api_token",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "KESTRA_URL",
+      "environmentVariable": "TF_VAR_kestra_url",
+      "type": "uri",
+      "required": true
+    }
+  ]
+}

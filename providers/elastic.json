@@ -1,0 +1,24 @@
+{
+  "provider": "elastic",
+  "displayName": "Elastic",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-elastic.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_key",
+      "environmentVariable": "TF_VAR_elastic_api_key",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "ELASTICSEARCH_URL",
+      "environmentVariable": "TF_VAR_elastic_url",
+      "type": "uri",
+      "required": true
+    }
+  ]
+}

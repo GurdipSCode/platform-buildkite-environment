@@ -1,0 +1,24 @@
+{
+  "provider": "github",
+  "displayName": "GitHub",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-github.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "token",
+      "environmentVariable": "GITHUB_TOKEN",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "GITHUB_OWNER",
+      "environmentVariable": "GITHUB_OWNER",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

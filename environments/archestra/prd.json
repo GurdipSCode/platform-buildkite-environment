@@ -1,0 +1,14 @@
+{
+  "provider": "archestra",
+  "environment": "prd",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/archestra/prd",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "prd",
+    "TF_VAR_FILE": "environments/prd.tfvars",
+    "ARCHESTRA_BASE_URL": "https://archestra-prd.example.invalid"
+  }
+}

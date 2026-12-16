@@ -1,0 +1,24 @@
+{
+  "provider": "teamcity",
+  "displayName": "TeamCity",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-teamcity.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "token",
+      "environmentVariable": "TF_VAR_teamcity_token",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "TEAMCITY_URL",
+      "environmentVariable": "TF_VAR_teamcity_url",
+      "type": "uri",
+      "required": true
+    }
+  ]
+}

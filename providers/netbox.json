@@ -1,0 +1,24 @@
+{
+  "provider": "netbox",
+  "displayName": "NetBox",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-netbox.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_token",
+      "environmentVariable": "NETBOX_API_TOKEN",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "NETBOX_URL",
+      "environmentVariable": "NETBOX_URL",
+      "type": "uri",
+      "required": true
+    }
+  ]
+}

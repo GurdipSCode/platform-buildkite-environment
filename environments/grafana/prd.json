@@ -1,0 +1,14 @@
+{
+  "provider": "grafana",
+  "environment": "prd",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/grafana/prd",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "prd",
+    "TF_VAR_FILE": "environments/prd.tfvars",
+    "GRAFANA_URL": "https://grafana-prd.example.invalid"
+  }
+}

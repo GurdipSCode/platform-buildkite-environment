@@ -1,0 +1,14 @@
+{
+  "provider": "vault",
+  "environment": "prd",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/vault/prd",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "prd",
+    "TF_VAR_FILE": "environments/prd.tfvars",
+    "VAULT_PROVIDER_URL": "https://vault-prd.example.invalid"
+  }
+}

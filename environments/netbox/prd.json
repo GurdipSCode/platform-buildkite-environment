@@ -1,0 +1,14 @@
+{
+  "provider": "netbox",
+  "environment": "prd",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/netbox/prd",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "prd",
+    "TF_VAR_FILE": "environments/prd.tfvars",
+    "NETBOX_URL": "https://netbox-prd.example.invalid"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "provider": "buildkite",
+  "displayName": "Buildkite",
+  "repository": "git@github.com:GurdipSCode/devops-terraform-services-buildkite.git",
+  "environments": [
+    "dev",
+    "prd"
+  ],
+  "credentials": [
+    {
+      "field": "api_token",
+      "environmentVariable": "TF_VAR_buildkite_api_token",
+      "required": true
+    }
+  ],
+  "configuration": [
+    {
+      "field": "BUILDKITE_ORGANISATION",
+      "environmentVariable": "TF_VAR_buildkite_organisation",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

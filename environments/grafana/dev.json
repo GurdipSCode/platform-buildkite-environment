@@ -1,0 +1,14 @@
+{
+  "provider": "grafana",
+  "environment": "dev",
+  "vault": {
+    "namespace": "DevOps/opentofu-services/grafana/dev",
+    "mount": "kv",
+    "path": "config"
+  },
+  "variables": {
+    "DEPLOY_ENV": "dev",
+    "TF_VAR_FILE": "environments/dev.tfvars",
+    "GRAFANA_URL": "https://grafana-dev.example.invalid"
+  }
+}
